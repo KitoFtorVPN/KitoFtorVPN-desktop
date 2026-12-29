@@ -88,6 +88,18 @@
       text-align: left;
     }
 
+    /* Выделенный блок «Маршрутизация» */
+    .route-highlight {
+      margin: 12px 0 4px; padding: 10px 14px 6px;
+      background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.35);
+      border-radius: 12px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .route-highlight:hover { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.55); }
+    .route-highlight .section-title { margin: 0 0 2px; padding: 0; border-top: none; color: var(--accent); }
+    .route-highlight .setting-row { padding: 7px 0; }
+
     /* Toggle switch */
     .toggle {
       position: relative;
@@ -229,16 +241,18 @@
       </label>
     </div>
 
-    <div class="section-title">Маршрутизация</div>
+    <div class="route-highlight" style="cursor:pointer" onclick="api.openWhitelist()">
+      <div class="section-title">Маршрутизация</div>
 
-    <div class="setting-row" style="cursor:pointer" onclick="api.openWhitelist()">
-      <div class="setting-info">
-        <div class="setting-label">Сайты в обход VPN</div>
-        <div class="setting-desc">Указанные сайты будут открываться напрямую, без VPN</div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Сайты в обход VPN</div>
+          <div class="setting-desc">Указанные сайты будут открываться напрямую, без VPN</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
       </div>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-dim)">
-        <polyline points="9 18 15 12 9 6"/>
-      </svg>
     </div>
 
     <div class="section-title">Конфигурация</div>

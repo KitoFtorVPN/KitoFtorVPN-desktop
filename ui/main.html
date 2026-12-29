@@ -62,33 +62,18 @@
     .top-bar {
       width: 100%;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 0; flex-shrink: 0;
+      padding: 14px 0; flex-shrink: 0; position: relative; min-height: 60px;
     }
-    .app-name { font-size: 14px; font-weight: 700; }
+    .app-name { font-size: 19px; font-weight: 700; color: var(--text); position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+    .app-name .brand { color: #00d26a; }
     .btn-menu {
-      background: none; border: 1px solid var(--border); color: var(--text-muted);
-      width: 32px; height: 32px; border-radius: 8px;
+      background: none; border: none; color: #ffffff; margin-left: auto;
+      width: 32px; height: 32px; border-radius: 8px; padding: 0;
       cursor: pointer; display: flex; align-items: center; justify-content: center;
-      transition: all 0.15s; position: relative;
+      transition: color 0.15s;
     }
-    .btn-menu:hover { border-color: rgba(255,255,255,0.12); color: var(--text-dim); }
-
-    .menu-dropdown {
-      display: none; position: absolute; top: 38px; right: 0;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 4px; min-width: 200px; z-index: 100;
-    }
-    .menu-dropdown.open { display: block; }
-    .menu-item {
-      display: flex; align-items: center; gap: 8px;
-      width: 100%; padding: 9px 12px;
-      background: none; border: none; border-radius: 7px;
-      color: var(--text-dim); font-family: inherit; font-size: 13px;
-      cursor: pointer; transition: all 0.12s; text-align: left;
-    }
-    .menu-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
-    .menu-item.danger:hover { background: rgba(244,63,94,0.08); color: var(--danger); }
-    .menu-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-menu:hover { color: #ffffff; opacity: 0.8; }
+    .btn-menu svg { width: 28px; height: 28px; }
 
     /* ── Status card ── */
     .status-card {
@@ -478,32 +463,14 @@
       // VPN center — update static DOM elements, never recreate them (prevents jumping).
       updateVpnCenter();
 
-      // Menu items
-      let menuItems = '';
-
-      menuItems += `
-        <button class="menu-item" onclick="doOpenSettings()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
-          </svg>
-          Настройки
-        </button>`;
       app.innerHTML = `
         <div class="top-bar">
-          <span class="app-name">KitoFtorVPN</span>
-          <div style="position:relative">
-            <button class="btn-menu" onclick="toggleMenu(event)">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <circle cx="8" cy="3" r="1.2" fill="currentColor"/>
-                <circle cx="8" cy="8" r="1.2" fill="currentColor"/>
-                <circle cx="8" cy="13" r="1.2" fill="currentColor"/>
-              </svg>
-            </button>
-            <div class="menu-dropdown" id="menu">
-              ${menuItems}
-            </div>
-          </div>
+          <span class="app-name"><span class="brand">KitoFtor</span>VPN</span>
+          <button class="btn-menu" onclick="doOpenSettings()" title="Настройки" aria-label="Настройки">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z"/>
+            </svg>
+          </button>
         </div>
 
       `;
@@ -548,19 +515,6 @@
       const el = document.getElementById('error');
       if (el) { el.textContent = ''; el.style.display = 'none'; }
     }
-
-    function toggleMenu(e) {
-      e.stopPropagation();
-      menuOpen = !menuOpen;
-      const m = document.getElementById('menu');
-      if (m) m.classList.toggle('open', menuOpen);
-    }
-
-    document.addEventListener('click', () => {
-      menuOpen = false;
-      const m = document.getElementById('menu');
-      if (m) m.classList.remove('open');
-    });
 
     async function doImport() {
       const res = await api.importConfig();
